@@ -91,6 +91,10 @@ align-items: center;
 gap: 305px;
 }
 .Ordinateur{border-radius: 8px;}
+.nav .nav-link{border-bottom: 2px solid blue;
+ color : blue;!important;
+;
+} 
 
 
 
