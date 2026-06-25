@@ -1,113 +1,338 @@
 <!DOCTYPE html>
-<html lang="en">
+<!-- ✅ CORRECTION 1 : lang="fr" au lieu de lang="en" — le contenu est en français,
+     il faut indiquer la bonne langue pour l'accessibilité et le SEO -->
+<html lang="fr">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- ✅ CORRECTION 2 : Ajout d'une balise <title> descriptive dans le <head>
+         Le titre de la page doit toujours être dans le <head> et décrire clairement la page -->
+    <title>BOROZI Excell — Portfolio Développeur Web</title>
+
+    <!-- ✅ CORRECTION 3 : Ajout d'une meta description pour le SEO
+         Cela aide les moteurs de recherche à comprendre le contenu de la page -->
+    <meta name="description" content="Portfolio de BOROZI Excell, élève développeur web en stage chez Maono.">
+
+    <!-- Google Fonts — Inter est la police utilisée dans le design -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+
+    <!-- ✅ CORRECTION 4 : Font Awesome pour les icônes (GitHub, LinkedIn, Instagram, etc.)
+         Sans cette bibliothèque, les icônes ne peuvent pas s'afficher -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
     <link rel="stylesheet" href="style.css">
-    <!-- Connexion à Google Fonts pour récupérer la police Inter -->
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
-    <title>Porte-Folio-B.E.T.L</title>
 </head>
-<header>
-    <div class="tete">
-        B.E PORTFOLIO
 
-    </div>
-    <div class="menu">
-        <nav class="nav">  
-            <a href="#">Acceuil</a>
-            <a href="#">A Propos</a>
-           <a href="#">Compétences</a>
-            <a href="#">Projet</a>
-            <a href="#">Contact</a>
-         
-        <a class="button" href="#">Télecharger CV</a>
-        </nav>
-    </div>
-</header>
+<!-- ✅ CORRECTION 5 : La balise <body> doit englober TOUT le contenu visible de la page.
+     Dans le code original, le <header> était AVANT le <body> — c'est une erreur grave !
+     L'ordre correct est : <html> → <head> → <body> (contenant header, sections, footer) -->
 <body>
-<section class="Présentation">
-    <div class="1">
-    <h4>Bonjour, je suis</h4>
-    <h2>BOROZI Excell</h2>
-    <h3>Apprenti développeur Web</h3>
-    <p class="présentation"> Je suis un élève en seconde passioné par la Tech,<br>d'où mon choix de passer mon stage à Maono <br>une entreprise de Tech avec laquelle <br> Je commence mon initiation au développement Web et mobile<br></p>
-<nav class="elem">
-    <a class="a" href="#">A propos de moi</a>
-    <a class="b" href="#">Me contacter</a>
-</nav>
-</div>
-<div class="2">
-    <img class="Exp" src="Image/WhatsApp Image 2026-06-24 at 11.05.21 AM(2).jpeg" alt="Tof de Excell" width=180>
-</div>
-</section Infos>
-<section class="about"> 
-  <div class="ali">
-    <h3 class="h3" >A Propos de moi</h3>
-    <p>Je suis élève en classe de seconde et développeur<br> web débutant.J'apprends chaque jour et j'aime relever <br> des défis pour améliorer mes Compétences <br> et passer au niveau supérieur.</p>
-    <p> <span>Nom:</span>BOROZI Excell</p>
-    <p> <span>Age:</span>15 ans</p>
-    <p> <span>Localisation:</span>Lomé,Togo</p>
-    <p> <span>Email:</span>boroziexcell@gmail.com</p>
-    <nav class="savoir"><a href="#">En savoir plus</a></nav>
-   </div>
-   <div class="ordi">
-    <img class="Ordinateur" src="Image/images.jpg" alt="Photo d'un Ordinateur Portable" width="380">
-   </div>
-</section>
-<section class="compétences">
-    <h3 class="h3">Compétences</h3>
-    <p></p>
 
-
-</section>
-<section class="projets">
-    <h3 class="h3">Mes Projets</h3>
-    <div class="p">
-        <div class="projet-card">
-            <img src="" alt="">
-            <h5>Site de Présentation</h5>
-            <p>Un site simple crée avec HTML,et CSS pour présenter un produit.</p>
-            <nav class="voir"><a href="#">Voir le Projet</a></nav>
-         </div>
-         <div class="projet-card">
-            <h5>Application météo</h5>
-            <p>Petite application météo qui affiche la température en utilisant JavaScript.</p>
-            <nav class="voir"><a href="#">Voir le Projet</a></nav>
+    <!-- ========== EN-TÊTE / NAVIGATION ========== -->
+    <!-- ✅ CORRECTION 6 : Le <header> doit être à l'intérieur du <body> -->
+    <header>
+        <!-- Logo / Nom du portfolio -->
+        <div class="logo">
+            <!-- ✅ CORRECTION 7 : Utiliser un <span> pour styliser différemment "MK." et "PORTFOLIO"
+                 Le texte "B.E PORTFOLIO" du code original n'était pas structuré pour le style du design -->
+            <span class="logo-initiales">B.E.</span>
+            <span class="logo-texte">PORTFOLIO</span>
         </div>
-        <div class="projet-card">
-            <h5>To-Do-List></h5>
-            <p>Application de liste de taches réalisée avec JavaScript.</p>
-            <nav class="voir"><a href="#">Voir le Projet</a></nav>
-        </div>
-     </div>
-</section>
-<footer>
-    <div class="end">
-    <div class="contact">
-        <p class="titre">Contact</p>
-        <p>Lieu: Lomé, Togo</p>
-        <p>Email: boroziexcell@gmail.com</p>
-        <p>Tel: +228 93 04 31 9</p>
-    </div>
-    <div class="liens">
-        <p class="titre">Liens rapides</p>
-        <p>Acceuil</p>
-        <p>A propos</p>
-        <p>Compétences</p>
-        <p>Projets</p>
-        <p>Contact</p>
-    </div>
-    <div class="suivre">
-        <p class="titre">Suivez-moi</p>
-        <p>N'hésitez pas à me contacter pour toute collaboration!</p>
-        
-    </div>
-    </div>
 
-</footer>
-    
+        <!-- Navigation principale -->
+        <nav class="nav">
+            <!-- ✅ CORRECTION 8 : "Acceuil" → "Accueil" (faute d'orthographe corrigée) -->
+            <!-- ✅ CORRECTION 9 : Les liens doivent pointer vers des ancres (#accueil, #apropos, etc.)
+                 pour permettre la navigation sur la même page -->
+            <a href="#accueil" class="nav-lien actif">Accueil</a>
+            <a href="#apropos" class="nav-lien">À propos</a>
+            <a href="#competences" class="nav-lien">Compétences</a>
+            <a href="#projets" class="nav-lien">Projets</a>
+            <a href="#contact" class="nav-lien">Contact</a>
+
+            <!-- ✅ CORRECTION 10 : Le bouton "Télécharger CV" doit avoir une classe distincte
+                 Dans le design, c'est un bouton bleu bien stylisé, pas un lien ordinaire -->
+            <a href="#" class="btn-cv">Télécharger CV <i class="fas fa-download"></i></a>
+        </nav>
+    </header>
+
+    <!-- ========== SECTION HÉRO / PRÉSENTATION ========== -->
+    <!-- ✅ CORRECTION 11 : Utiliser id="accueil" pour que le lien de navigation fonctionne
+         Le nom de classe "Présentation" avec accent est déconseillé en CSS (risque d'erreur) -->
+    <section class="hero" id="accueil">
+        <!-- Côté gauche : texte de présentation -->
+        <!-- ✅ CORRECTION 12 : Les divs ne peuvent pas avoir des noms commençant par un chiffre ("1", "2")
+             C'est une erreur HTML/CSS — utiliser des noms descriptifs : "hero-texte", "hero-image" -->
+        <div class="hero-texte">
+            <!-- ✅ CORRECTION 13 : Utiliser la bonne hiérarchie de titres :
+                 h4 pour le sous-titre discret, h1 pour le nom principal (UN SEUL h1 par page !),
+                 h2 pour le poste/rôle — le code original utilisait h2 pour le nom et h3 pour le rôle -->
+            <h4 class="hero-salut">Bonjour, je suis</h4>
+            <h1 class="hero-nom">BOROZI Excell</h1>
+            <h2 class="hero-titre">Apprenti Développeur Web</h2>
+            <p class="hero-description">
+                Je suis un élève en seconde passionné par la Tech,
+                d'où mon choix de passer mon stage à Maono,
+                une entreprise de Tech avec laquelle
+                je commence mon initiation au développement Web et mobile.
+            </p>
+
+            <!-- Boutons d'action -->
+            <!-- ✅ CORRECTION 14 : Utiliser des <a> avec des classes précises pour les boutons
+                 Le <nav> autour des boutons n'est pas sémantiquement correct ici -->
+            <div class="hero-boutons">
+                <a href="#apropos" class="btn-primaire">
+                    <i class="fas fa-user"></i> À propos de moi
+                </a>
+                <a href="#contact" class="btn-secondaire">
+                    <i class="fas fa-envelope"></i> Me contacter
+                </a>
+            </div>
+
+            <!-- Icônes réseaux sociaux -->
+            <!-- ✅ CORRECTION 15 : Utiliser des icônes Font Awesome pour GitHub, LinkedIn, Instagram
+                 Le code original n'avait PAS d'icônes sociales dans la section héro -->
+            <div class="hero-social">
+                <a href="#" class="social-icon" aria-label="GitHub"><i class="fab fa-github"></i></a>
+                <a href="#" class="social-icon" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
+                <a href="#" class="social-icon" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+            </div>
+        </div>
+
+        <!-- Côté droit : photo de profil -->
+        <div class="hero-image">
+            <!-- ✅ CORRECTION 16 : La photo doit être dans un div avec une classe pour le style circulaire
+                 Dans le design, la photo a un cercle avec une bordure bleue bien définie -->
+            <div class="photo-cercle">
+                <img src="Image/WhatsApp Image 2026-06-24 at 11.05.21 AM(2).jpeg"
+                     alt="Photo de profil de BOROZI Excell"
+                     class="photo-profil">
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== SECTION À PROPOS ========== -->
+    <!-- ✅ CORRECTION 17 : Fermeture correcte de la balise section — "</section Infos>" est INVALIDE
+         On ferme toujours avec "</section>" sans texte à l'intérieur -->
+    <section class="about" id="apropos">
+        <div class="about-texte">
+            <!-- ✅ CORRECTION 18 : Ajouter une icône avant le titre comme dans le design -->
+            <h2 class="section-titre">
+                <i class="fas fa-user"></i> À propos de moi
+            </h2>
+            <p>Je suis élève en classe de seconde et développeur
+               web débutant. J'apprends chaque jour et j'aime relever
+               des défis pour améliorer mes compétences
+               et passer au niveau supérieur.</p>
+
+            <!-- ✅ CORRECTION 19 : Utiliser une liste de définitions <dl> ou des <p> avec structure claire
+                 pour les informations personnelles — ici on utilise des <p> avec des <span> pour les labels -->
+            <div class="about-infos">
+                <p><i class="fas fa-user"></i> <span class="info-label">Nom :</span> BOROZI Excell</p>
+                <p><i class="fas fa-birthday-cake"></i> <span class="info-label">Âge :</span> 15 ans</p>
+                <p><i class="fas fa-map-marker-alt"></i> <span class="info-label">Localisation :</span> Lomé, Togo</p>
+                <p><i class="fas fa-envelope"></i> <span class="info-label">Email :</span> boroziexcell@gmail.com</p>
+            </div>
+
+            <!-- ✅ CORRECTION 20 : Le bouton "En savoir plus" doit être un <a> stylisé, pas dans un <nav> -->
+            <a href="#" class="btn-savoir">En savoir plus</a>
+        </div>
+
+        <!-- Image d'ordinateur à droite -->
+        <div class="about-image">
+            <!-- ✅ CORRECTION 21 : Utiliser une image de meilleure qualité et lui donner un border-radius -->
+            <img src="Image/Ordi.jpg"
+                 alt="Photo d'un ordinateur portable avec du code"
+                 class="img-ordi">
+        </div>
+    </section>
+
+    <!-- ========== SECTION COMPÉTENCES ========== -->
+    <!-- ✅ CORRECTION 22 : La section compétences était VIDE dans le code original !
+         Elle doit contenir des cartes de compétences avec barres de progression -->
+    <section class="competences" id="competences">
+        <h2 class="section-titre">
+            <i class="fas fa-code"></i> Mes compétences
+        </h2>
+
+        <!-- Grille de cartes de compétences -->
+        <div class="competences-grille">
+
+            <!-- Carte HTML -->
+            <!-- ✅ CORRECTION 23 : Chaque compétence est une carte avec l'icône, le nom,
+                 le pourcentage et une barre de progression visuelle -->
+            <div class="competence-carte">
+                <div class="comp-header">
+                    <!-- Icône HTML5 avec couleur officielle -->
+                    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg"
+                         alt="HTML5" class="comp-icone">
+                    <span class="comp-nom">HTML</span>
+                    <span class="comp-pourcentage">90%</span>
+                </div>
+                <!-- Barre de progression -->
+                <div class="barre-fond">
+                    <div class="barre-remplie" style="width: 90%;"></div>
+                </div>
+            </div>
+
+            <!-- Carte CSS -->
+            <div class="competence-carte">
+                <div class="comp-header">
+                    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg"
+                         alt="CSS3" class="comp-icone">
+                    <span class="comp-nom">CSS</span>
+                    <span class="comp-pourcentage">80%</span>
+                </div>
+                <div class="barre-fond">
+                    <div class="barre-remplie" style="width: 80%;"></div>
+                </div>
+            </div>
+
+            <!-- Carte JavaScript -->
+            <div class="competence-carte">
+                <div class="comp-header">
+                    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg"
+                         alt="JavaScript" class="comp-icone">
+                    <span class="comp-nom">JavaScript</span>
+                    <span class="comp-pourcentage">60%</span>
+                </div>
+                <div class="barre-fond">
+                    <div class="barre-remplie" style="width: 60%;"></div>
+                </div>
+            </div>
+
+            <!-- Carte Python -->
+            <div class="competence-carte">
+                <div class="comp-header">
+                    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg"
+                         alt="Python" class="comp-icone">
+                    <span class="comp-nom">Python</span>
+                    <span class="comp-pourcentage">50%</span>
+                </div>
+                <div class="barre-fond">
+                    <div class="barre-remplie" style="width: 50%;"></div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ========== SECTION PROJETS ========== -->
+    <section class="projets" id="projets">
+        <!-- ✅ CORRECTION 24 : Titre "Mes Projets" avec icône comme dans le design -->
+        <h2 class="section-titre">
+            <i class="fas fa-briefcase"></i> Mes projets
+        </h2>
+
+        <!-- ✅ CORRECTION 25 : La grille de projets doit utiliser CSS Grid ou Flexbox avec 3 colonnes égales
+             Le code original avait ".p" comme classe — nommer ses classes de façon descriptive ! -->
+        <div class="projets-grille">
+
+            <!-- Carte Projet 1 -->
+            <div class="projet-carte">
+                <!-- ✅ CORRECTION 26 : Les projets doivent avoir une image d'aperçu !
+                     Le code original avait <img src="" alt=""> — une image vide ! -->
+                <div class="projet-apercu projet-apercu-1">
+                    <p>Site de<br>présentation</p>
+                </div>
+                <div class="projet-info">
+                    <h3>Site de présentation</h3>
+                    <p>Un site simple créé avec HTML et CSS pour présenter un produit.</p>
+                    <a href="#" class="btn-voir">Voir le projet</a>
+                </div>
+            </div>
+
+            <!-- Carte Projet 2 -->
+            <div class="projet-carte">
+                <div class="projet-apercu projet-apercu-2">
+                    <!-- Aperçu stylisé de l'app météo -->
+                    <div class="meteo-preview">
+                        <p class="temp">23°C</p>
+                        <p class="ville">Abidjan</p>
+                    </div>
+                </div>
+                <div class="projet-info">
+                    <h3>Application météo</h3>
+                    <p>Petite application météo qui affiche la température en utilisant JavaScript.</p>
+                    <a href="#" class="btn-voir">Voir le projet</a>
+                </div>
+            </div>
+
+            <!-- Carte Projet 3 -->
+            <!-- ✅ CORRECTION 27 : "<h5>To-Do-List>" était mal fermé : il manquait le "/" dans </h5>
+                 Toutes les balises ouvertes doivent être correctement fermées ! -->
+            <div class="projet-carte">
+                <div class="projet-apercu projet-apercu-3">
+                    <div class="todo-preview">
+                        <p class="todo-titre">Ma To-Do List</p>
+                        <div class="todo-input-fake">Ajouter une tâche...</div>
+                        <div class="todo-item">☑ Apprendre le HTML</div>
+                        <div class="todo-item">☐ Faire mes exercices</div>
+                    </div>
+                </div>
+                <div class="projet-info">
+                    <h3>To-Do List</h3>
+                    <p>Application de liste de tâches réalisée avec JavaScript.</p>
+                    <a href="#" class="btn-voir">Voir le projet</a>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ========== PIED DE PAGE / FOOTER ========== -->
+    <!-- ✅ CORRECTION 28 : Le footer doit avoir id="contact" pour que le lien de navigation fonctionne -->
+    <footer id="contact">
+        <div class="footer-contenu">
+
+            <!-- Colonne Contact -->
+            <div class="footer-col">
+                <p class="footer-titre">Contact</p>
+                <!-- ✅ CORRECTION 29 : Ajouter des icônes Font Awesome devant chaque info de contact
+                     comme dans le design (icône localisation, email, téléphone) -->
+                <p><i class="fas fa-map-marker-alt"></i> Lomé, Togo</p>
+                <p><i class="fas fa-envelope"></i> boroziexcell@gmail.com</p>
+                <p><i class="fas fa-phone"></i> +228 93 04 31 9</p>
+            </div>
+
+            <!-- Colonne Liens rapides -->
+            <div class="footer-col">
+                <p class="footer-titre">Liens rapides</p>
+                <!-- ✅ CORRECTION 30 : Les liens rapides dans le footer doivent être de vrais <a>
+                     Le code original utilisait des <p> simples — pas cliquables ! -->
+                <p><i class="fas fa-chevron-right"></i> <a href="#accueil">Accueil</a></p>
+                <p><i class="fas fa-chevron-right"></i> <a href="#apropos">À propos</a></p>
+                <p><i class="fas fa-chevron-right"></i> <a href="#competences">Compétences</a></p>
+                <p><i class="fas fa-chevron-right"></i> <a href="#projets">Projets</a></p>
+                <p><i class="fas fa-chevron-right"></i> <a href="#contact">Contact</a></p>
+            </div>
+
+            <!-- Colonne Réseaux sociaux -->
+            <div class="footer-col">
+                <p class="footer-titre">Suivez-moi</p>
+                <!-- ✅ CORRECTION 31 : Les icônes des réseaux sociaux manquaient totalement dans le footer
+                     Elles doivent être des liens <a> avec icônes Font Awesome -->
+                <div class="footer-social">
+                    <a href="#" class="social-icon" aria-label="GitHub"><i class="fab fa-github"></i></a>
+                    <a href="#" class="social-icon" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
+                    <a href="#" class="social-icon" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                </div>
+                <p class="footer-collab">N'hésitez pas à me contacter pour toute collaboration !</p>
+                <!-- Icône cœur décorative -->
+                <p class="footer-coeur"><i class="fas fa-heart"></i></p>
+            </div>
+
+        </div>
+
+        <!-- Barre de copyright -->
+        <!-- ✅ CORRECTION 32 : Ajouter une ligne de copyright en bas du footer -->
+        <div class="footer-bas">
+            <p>© 2024 BOROZI Excell — Tous droits réservés.</p>
+        </div>
+    </footer>
+
 </body>
 </html>

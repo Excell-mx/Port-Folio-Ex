@@ -1,97 +1,689 @@
-header{background-color: rgb(5, 5, 75);
-color:#ffff;
-display:flex;
-justify-content: space-between;
-padding: 20px 20px;
+/* =====================================================
+   PORTFOLIO — FEUILLE DE STYLE CORRIGÉE
+   Corrections expliquées pour les élèves de seconde
+   ===================================================== */
 
+/* ✅ CORRECTION 1 : Utiliser un "reset" CSS au début
+   Par défaut, les navigateurs ajoutent des marges et paddings.
+   On les supprime pour mieux contrôler le design. */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box; /* Le padding est inclus dans la largeur des éléments */
+}
 
-}
-.nav{display: flex;
-justify-content: center;
-align-items: center;
-gap:100px;}
-.nav a{color: #ffff;
-font-family:'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;}
-.elem a{color:#ffff}
-.savoir a{color: #ffff;}
-.Présentation{background-color: rgb(16, 16, 105);
-    color:#ffff;
-    padding: 20px 20px;
-    display: flex;
-}
-h4{color: blue;}
-h3{color:blue;}
-h2{color:#ffff}
-.présentation{font-size: 15px;}
-.elem{border:;
- ;
-max-width: 300px;
-gap: 20px;
-display: flex;
-justify-content: space-between;}
-.a{border:2px solid rgb(58, 58, 236) ;
-background-color: rgb(58, 58, 236);
-border-radius: 5px;
-padding: 5px}
-.b{border: 2px solid rgb(255, 255, 255) ;
-background-color: rgb(16, 16, 105);
-border-radius:5px;
-padding: 5px;
-}
-a{text-decoration: none;}
-body{margin: 0;
+/* ✅ CORRECTION 2 : Définir les styles de base sur <body>
+   font-family doit être défini une seule fois ici, pas à plusieurs endroits.
+   Le code original le définissait dans plusieurs classes différentes. */
+body {
     font-family: 'Inter', sans-serif;
+    color: #333;
+    background-color: #f0f2f5;
+    line-height: 1.6;    /* Meilleure lisibilité du texte */
 }
-span{font-weight: bold;}
-.h3{color: #000000;}
-.about{background-color: rgb(255, 255, 255);
-padding: 20px;}
-.savoir{background-color: #330be6;
-    color: #ffff;
-max-width: 120px;
-padding:5px;
-border: 5px solid #330be6;
-border-radius: 5px;
-font-family:Arial, Helvetica, sans-serif;}
-.compétences{background-color: rgb(224, 227, 230);
-padding:20px}
-.voir{background-color:#b5bbec ;
-padding: 10px;
-border-radius: 5px; 
-color: rgb(255, 255, 255) ;
-border: 2px solid blue;
-max-width: 100px;}
-.voir a{color: blue}
-.projets{background-color: #ffffff;
-padding: 40px;
+
+/* Supprimer la décoration des liens (soulignement) globalement */
+a {
+    text-decoration: none;
 }
-.Infos{padding: ;}
-.Exp{ margin-left: 450px;
-border: 2px solid rgb(0, 26, 255);
-border-radius: 50%;}
-footer{ background-color: rgb(16, 16, 105);
-color: #ffffff;}
-.end{display: flex;
-gap: 150px;
-padding :20px}
-.titre{ font-weight: bold;
-font-size: 18px;}
-.end{font-size: 12px  ;}
-.p{display: flex;
-justify-content: space-between;
-gap: 20px;
-padding: 20px;
-}
-.projet-card{background-color: #ffff;
-padding: 20px;
-border-radius: 8px;
-box-shadow: 0 4px 10px rgb(0,0,0,0.1);}
-.about{display: flex;
-align-items: center;
-gap: 305px;
-}
-.Ordinateur{border-radius: 8px;}
 
 
+/* =====================================================
+   EN-TÊTE / NAVIGATION
+   ===================================================== */
+
+/* ✅ CORRECTION 3 : Le header doit avoir position: sticky pour rester visible en scrollant
+   Le code original n'avait pas cette propriété. */
+header {
+    background-color: #050a1e;  /* Bleu très foncé comme dans le design */
+    color: #ffffff;
+    display: flex;
+    justify-content: space-between; /* Logo à gauche, nav à droite */
+    align-items: center;            /* Centré verticalement */
+    padding: 18px 60px;             /* Plus d'espace sur les côtés */
+    position: sticky;               /* Reste collé en haut lors du défilement */
+    top: 0;
+    z-index: 100;                   /* Reste au-dessus des autres éléments */
+}
+
+/* Logo : "B.E." en bleu + "PORTFOLIO" en blanc */
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    font-weight: 700;
+    font-size: 18px;
+}
+
+/* ✅ CORRECTION 4 : Les initiales du logo sont en bleu, pas tout le logo en blanc
+   Le code original affichait "B.E PORTFOLIO" tout en blanc sans distinction */
+.logo-initiales {
+    color: #4a90e2;   /* Bleu clair */
+}
+
+.logo-texte {
+    color: #ffffff;
+    letter-spacing: 2px; /* Espacement des lettres pour l'effet PORTFOLIO */
+}
+
+/* Navigation */
+.nav {
+    display: flex;
+    align-items: center;
+    gap: 30px; /* ✅ CORRECTION 5 : gap: 100px était beaucoup trop large dans le code original */
+}
+
+/* Liens de navigation */
+.nav-lien {
+    color: #ffffff;
+    font-size: 14px;
+    transition: color 0.3s; /* Animation au survol */
+}
+
+.nav-lien:hover {
+    color: #4a90e2; /* Bleu au survol */
+}
+
+/* ✅ CORRECTION 6 : Le lien actif (page courante) doit être souligné en bleu
+   Dans le design, "Accueil" est souligné pour indiquer qu'on est sur cette page */
+.nav-lien.actif {
+    color: #4a90e2;
+    border-bottom: 2px solid #4a90e2;
+    padding-bottom: 2px;
+}
+
+/* Bouton "Télécharger CV" */
+/* ✅ CORRECTION 7 : Dans le code original, le bouton "Télecharger CV" était juste un lien.
+   Il doit être un bouton avec fond bleu, coins arrondis et icône */
+.btn-cv {
+    background-color: #2563eb;
+    color: #ffffff;
+    padding: 10px 20px;
+    border-radius: 25px; /* Très arrondi comme dans le design */
+    font-size: 14px;
+    font-weight: 600;
+    transition: background-color 0.3s, transform 0.2s;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.btn-cv:hover {
+    background-color: #1d4ed8;
+    transform: translateY(-2px); /* Légère élévation au survol */
+}
 
 
+/* =====================================================
+   SECTION HÉRO / PRÉSENTATION
+   ===================================================== */
+
+/* ✅ CORRECTION 8 : Le fond de la section héro doit être un dégradé sombre
+   Le code original utilisait une couleur unie rgb(16, 16, 105) trop basique */
+.hero {
+    background: linear-gradient(135deg, #050a1e 0%, #0a1640 50%, #0d1f5c 100%);
+    color: #ffffff;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 80px 60px;
+    min-height: 85vh; /* La section prend au moins 85% de la hauteur de l'écran */
+    position: relative;
+}
+
+/* Texte de la section héro */
+.hero-texte {
+    max-width: 50%;
+}
+
+/* "Bonjour, je suis" — petit texte en bleu */
+/* ✅ CORRECTION 9 : h4 doit être en bleu clair, pas en bleu vif (color:blue est trop agressif) */
+.hero-salut {
+    color: #4a90e2;
+    font-size: 16px;
+    font-weight: 400;
+    margin-bottom: 10px;
+}
+
+/* Nom principal — grand et blanc */
+/* ✅ CORRECTION 10 : Le nom doit être en h1 (un seul h1 par page) et très grand */
+.hero-nom {
+    font-size: 52px;
+    font-weight: 700;
+    color: #ffffff;
+    line-height: 1.1;
+    margin-bottom: 10px;
+}
+
+/* Rôle / Poste — en bleu */
+/* ✅ CORRECTION 11 : Le titre de rôle doit être en h2, pas h3, et en bleu clair */
+.hero-titre {
+    font-size: 24px;
+    color: #4a90e2;
+    font-weight: 600;
+    margin-bottom: 20px;
+}
+
+/* Paragraphe de description */
+.hero-description {
+    font-size: 15px;
+    color: #a0aec0; /* Gris clair pour le texte secondaire */
+    max-width: 420px;
+    margin-bottom: 35px;
+    line-height: 1.8;
+}
+
+/* Conteneur des boutons d'action */
+.hero-boutons {
+    display: flex;
+    gap: 20px;
+    margin-bottom: 35px;
+    flex-wrap: wrap; /* Sur mobile, les boutons passent à la ligne */
+}
+
+/* ✅ CORRECTION 12 : Bouton primaire — fond bleu avec icône
+   Le code original utilisait ".a" comme classe — nommer clairement ses classes ! */
+.btn-primaire {
+    background-color: #2563eb;
+    color: #ffffff;
+    padding: 12px 24px;
+    border-radius: 8px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: background-color 0.3s, transform 0.2s;
+}
+
+.btn-primaire:hover {
+    background-color: #1d4ed8;
+    transform: translateY(-2px);
+}
+
+/* ✅ CORRECTION 13 : Bouton secondaire — contour blanc, fond transparent
+   Le code original ".b" avait le même fond que la section — il ne se voyait pas bien */
+.btn-secondaire {
+    background-color: transparent;
+    color: #ffffff;
+    padding: 12px 24px;
+    border-radius: 8px;
+    font-weight: 600;
+    border: 2px solid #ffffff;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: background-color 0.3s, border-color 0.3s;
+}
+
+.btn-secondaire:hover {
+    background-color: rgba(255,255,255,0.1);
+}
+
+/* Icônes sociales dans la section héro */
+/* ✅ CORRECTION 14 : Les icônes sociales manquaient dans le code original */
+.hero-social {
+    display: flex;
+    gap: 15px;
+}
+
+.social-icon {
+    color: #ffffff;
+    background-color: rgba(255, 255, 255, 0.1);
+    width: 40px;
+    height: 40px;
+    border-radius: 50%; /* Forme circulaire */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    transition: background-color 0.3s, transform 0.2s;
+    border: 1px solid rgba(255,255,255,0.2);
+}
+
+.social-icon:hover {
+    background-color: #2563eb;
+    transform: translateY(-3px);
+}
+
+/* Photo de profil — côté droit */
+.hero-image {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* ✅ CORRECTION 15 : Le cercle de la photo doit avoir une bordure bleue bien définie
+   Le code original utilisait margin-left: 450px — méthode incorrecte pour positionner ! */
+.photo-cercle {
+    width: 300px;
+    height: 300px;
+    border-radius: 50%;         /* Forme parfaitement circulaire */
+    border: 4px solid #2563eb;  /* Bordure bleue */
+    overflow: hidden;            /* Cache les parties qui dépassent le cercle */
+    box-shadow: 0 0 40px rgba(37, 99, 235, 0.4); /* Lueur bleue autour */
+}
+
+.photo-profil {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* L'image remplit le cercle sans déformation */
+}
+
+
+/* =====================================================
+   SECTION À PROPOS
+   ===================================================== */
+
+/* ✅ CORRECTION 16 : Le fond de la section "about" doit être blanc pur (#ffffff)
+   et avoir un bon espacement intérieur */
+.about {
+    background-color: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 60px;
+    padding: 80px 60px;
+}
+
+.about-texte {
+    max-width: 45%;
+}
+
+/* Titre de section standardisé */
+/* ✅ CORRECTION 17 : Tous les titres de section doivent avoir le même style cohérent
+   Le code original avait .h3 avec color: #000000 sans icône ni style particulier */
+.section-titre {
+    font-size: 26px;
+    font-weight: 700;
+    color: #1a202c;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.section-titre i {
+    color: #2563eb; /* Icône en bleu */
+    font-size: 22px;
+}
+
+.about p {
+    color: #555;
+    margin-bottom: 20px;
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+/* Bloc d'informations personnelles */
+/* ✅ CORRECTION 18 : Les infos (Nom, Âge...) doivent être bien espacées avec des icônes */
+.about-infos {
+    margin: 20px 0 25px 0;
+}
+
+.about-infos p {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 6px 0;
+    border-bottom: 1px solid #f0f0f0; /* Séparateur léger */
+    font-size: 14px;
+}
+
+.about-infos p i {
+    color: #2563eb;
+    width: 16px; /* Largeur fixe pour alignement */
+}
+
+/* Label en gras (Nom :, Âge :, etc.) */
+/* ✅ CORRECTION 19 : Dans le code original, span{font-weight: bold} était global
+   (affectait TOUS les <span> de la page) — il faut être plus précis avec les classes */
+.info-label {
+    font-weight: 600;
+    color: #333;
+    min-width: 100px; /* Aligne les valeurs à la même colonne */
+}
+
+/* Bouton "En savoir plus" */
+/* ✅ CORRECTION 20 : Le bouton doit ressembler à celui du design — fond bleu, bien arrondi */
+.btn-savoir {
+    background-color: #2563eb;
+    color: #ffffff;
+    padding: 12px 28px;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 14px;
+    transition: background-color 0.3s;
+    display: inline-block;
+}
+
+.btn-savoir:hover {
+    background-color: #1d4ed8;
+}
+
+/* Image de l'ordinateur */
+/* ✅ CORRECTION 21 : L'image doit avoir border-radius et une ombre pour un effet premium */
+.about-image {
+    flex: 1;
+    max-width: 45%;
+}
+
+.img-ordi {
+    width: 100%;
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+}
+
+
+/* =====================================================
+   SECTION COMPÉTENCES
+   ===================================================== */
+
+/* ✅ CORRECTION 22 : La section compétences avait fond gris — on la garde légèrement différente
+   de la section "about" pour la distinguer visuellement */
+.competences {
+    background-color: #f0f2f5;
+    padding: 80px 60px;
+}
+
+/* Grille de compétences : 4 colonnes comme dans le design */
+/* ✅ CORRECTION 23 : CSS Grid est parfait ici pour aligner les 4 cartes en colonnes égales */
+.competences-grille {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr); /* 4 colonnes de taille égale */
+    gap: 20px;
+    margin-top: 40px;
+}
+
+/* Carte de compétence */
+.competence-carte {
+    background-color: #ffffff;
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.competence-carte:hover {
+    transform: translateY(-5px); /* Légère élévation au survol */
+    box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+}
+
+/* En-tête de carte : icône + nom + pourcentage */
+.comp-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 15px;
+}
+
+/* ✅ CORRECTION 24 : Les icônes des compétences sont des images SVG (pas du texte)
+   Le code original n'avait aucune icône pour les compétences */
+.comp-icone {
+    width: 40px;
+    height: 40px;
+}
+
+.comp-nom {
+    font-weight: 600;
+    color: #1a202c;
+    flex: 1; /* Prend l'espace disponible, pousse le % à droite */
+}
+
+.comp-pourcentage {
+    font-weight: 700;
+    color: #2563eb;
+    font-size: 14px;
+}
+
+/* Fond de la barre de progression */
+.barre-fond {
+    background-color: #e2e8f0;
+    border-radius: 999px; /* Très arrondi pour l'effet "pill" */
+    height: 8px;
+    overflow: hidden;
+}
+
+/* Barre remplie — la largeur est définie en HTML avec style="width: XX%" */
+/* ✅ CORRECTION 25 : Les barres de progression n'existaient pas dans le code original
+   C'est un élément visuel très important du design ! */
+.barre-remplie {
+    background: linear-gradient(90deg, #2563eb, #4a90e2);
+    height: 100%;
+    border-radius: 999px;
+    transition: width 1s ease; /* Animation de remplissage */
+}
+
+
+/* =====================================================
+   SECTION PROJETS
+   ===================================================== */
+
+.projets {
+    background-color: #ffffff;
+    padding: 80px 60px;
+}
+
+/* ✅ CORRECTION 26 : Utiliser CSS Grid pour la grille de projets (3 colonnes)
+   Le code original utilisait ".p" comme classe et display:flex — moins contrôlé */
+.projets-grille {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+    margin-top: 40px;
+}
+
+/* Carte de projet */
+/* ✅ CORRECTION 27 : La classe ".projet-card" du code original était trop basique.
+   On renomme en ".projet-carte" et on améliore le style */
+.projet-carte {
+    background-color: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    overflow: hidden; /* Les coins arrondis s'appliquent à l'image aussi */
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.projet-carte:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 30px rgba(0,0,0,0.15);
+}
+
+/* Zone d'aperçu du projet (image simulée colorée) */
+/* ✅ CORRECTION 28 : Les projets avaient des <img src=""> vides — on utilise des aperçus colorés */
+.projet-apercu {
+    height: 160px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #ffffff;
+    font-weight: 600;
+    font-size: 14px;
+    text-align: center;
+    padding: 20px;
+}
+
+/* Couleur différente pour chaque projet */
+.projet-apercu-1 {
+    background: linear-gradient(135deg, #6a11cb, #2575fc);
+}
+
+.projet-apercu-2 {
+    background: linear-gradient(135deg, #2575fc, #0f4c81);
+}
+
+.projet-apercu-3 {
+    background: linear-gradient(135deg, #1a1a2e, #16213e);
+}
+
+/* Aperçu de l'app météo */
+.meteo-preview {
+    text-align: center;
+}
+
+.temp {
+    font-size: 42px;
+    font-weight: 700;
+}
+
+.ville {
+    font-size: 16px;
+    opacity: 0.8;
+}
+
+/* Aperçu de la To-Do List */
+.todo-preview {
+    width: 100%;
+}
+
+.todo-titre {
+    font-size: 14px;
+    font-weight: 700;
+    margin-bottom: 8px;
+    text-align: center;
+}
+
+.todo-input-fake {
+    background-color: rgba(255,255,255,0.15);
+    border-radius: 4px;
+    padding: 6px 10px;
+    font-size: 11px;
+    color: rgba(255,255,255,0.6);
+    margin-bottom: 8px;
+}
+
+.todo-item {
+    font-size: 11px;
+    padding: 4px 0;
+    color: rgba(255,255,255,0.9);
+}
+
+/* Informations sous l'aperçu */
+.projet-info {
+    padding: 20px;
+}
+
+.projet-info h3 {
+    font-size: 16px;
+    font-weight: 700;
+    color: #1a202c;
+    margin-bottom: 8px;
+}
+
+.projet-info p {
+    font-size: 13px;
+    color: #666;
+    margin-bottom: 16px;
+    line-height: 1.6;
+}
+
+/* Bouton "Voir le projet" */
+/* ✅ CORRECTION 29 : Le bouton ".voir" du code original avait un fond mal choisi (#b5bbec)
+   Il doit être propre avec une bordure bleue et le texte bleu */
+.btn-voir {
+    display: inline-block;
+    border: 1px solid #2563eb;
+    color: #2563eb;
+    padding: 8px 16px;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 600;
+    transition: background-color 0.3s, color 0.3s;
+}
+
+.btn-voir:hover {
+    background-color: #2563eb;
+    color: #ffffff;
+}
+
+
+/* =====================================================
+   PIED DE PAGE / FOOTER
+   ===================================================== */
+
+/* ✅ CORRECTION 30 : Le footer avait un fond trop terne — on garde le bleu nuit
+   mais avec plus d'espacement et une meilleure organisation */
+footer {
+    background-color: #050a1e;
+    color: #ffffff;
+}
+
+.footer-contenu {
+    display: flex;
+    justify-content: space-between;
+    gap: 40px;
+    padding: 60px 60px 40px 60px;
+}
+
+/* Colonne du footer */
+.footer-col {
+    flex: 1;
+}
+
+/* Titre de colonne en gras */
+/* ✅ CORRECTION 31 : ".titre" était une classe trop générique — on utilise ".footer-titre" */
+.footer-titre {
+    font-size: 18px;
+    font-weight: 700;
+    color: #ffffff;
+    margin-bottom: 20px;
+}
+
+/* Texte des colonnes */
+.footer-col p {
+    font-size: 13px;
+    color: #a0aec0;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.footer-col p i {
+    color: #2563eb;
+    width: 14px;
+}
+
+/* ✅ CORRECTION 32 : Les liens dans les colonnes du footer doivent être visibles et cliquables */
+.footer-col a {
+    color: #a0aec0;
+    transition: color 0.3s;
+}
+
+.footer-col a:hover {
+    color: #4a90e2;
+}
+
+/* Icônes sociales dans le footer */
+.footer-social {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 15px;
+}
+
+/* Message de collaboration */
+.footer-collab {
+    font-size: 12px !important;
+    color: #a0aec0;
+    line-height: 1.6;
+}
+
+/* Icône cœur */
+.footer-coeur {
+    margin-top: 10px;
+}
+
+.footer-coeur i {
+    color: #2563eb !important;
+    font-size: 20px;
+}
+
+/* Barre de copyright */
+/* ✅ CORRECTION 33 : La ligne de copyright manquait dans le code original */
+.footer-bas {
+    background-color: rgba(0,0,0,0.3);
+    text-align: center;
+    padding: 15px;
+    font-size: 12px;
+    color: #718096;
+    border-top: 1px solid rgba(255,255,255,0.1);
+}
