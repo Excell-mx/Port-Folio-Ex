@@ -1,0 +1,97 @@
+header{background-color: rgb(5, 5, 75);
+color:#ffff;
+display:flex;
+justify-content: space-between;
+padding: 20px 20px;
+
+
+}
+.nav{display: flex;
+justify-content: center;
+align-items: center;
+gap:100px;}
+.nav a{color: #ffff;
+font-family:'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;}
+.elem a{color:#ffff}
+.savoir a{color: #ffff;}
+.Présentation{background-color: rgb(16, 16, 105);
+    color:#ffff;
+    padding: 20px 20px;
+    display: flex;
+}
+h4{color: blue;}
+h3{color:blue;}
+h2{color:#ffff}
+.présentation{font-size: 15px;}
+.elem{border:;
+ ;
+max-width: 300px;
+gap: 20px;
+display: flex;
+justify-content: space-between;}
+.a{border:2px solid rgb(58, 58, 236) ;
+background-color: rgb(58, 58, 236);
+border-radius: 5px;
+padding: 5px}
+.b{border: 2px solid rgb(255, 255, 255) ;
+background-color: rgb(16, 16, 105);
+border-radius:5px;
+padding: 5px;
+}
+a{text-decoration: none;}
+body{margin: 0;
+    font-family: 'Inter', sans-serif;
+}
+span{font-weight: bold;}
+.h3{color: #000000;}
+.about{background-color: rgb(255, 255, 255);
+padding: 20px;}
+.savoir{background-color: #330be6;
+    color: #ffff;
+max-width: 120px;
+padding:5px;
+border: 5px solid #330be6;
+border-radius: 5px;
+font-family:Arial, Helvetica, sans-serif;}
+.compétences{background-color: rgb(224, 227, 230);
+padding:20px}
+.voir{background-color:#b5bbec ;
+padding: 10px;
+border-radius: 5px; 
+color: rgb(255, 255, 255) ;
+border: 2px solid blue;
+max-width: 100px;}
+.voir a{color: blue}
+.projets{background-color: #ffffff;
+padding: 40px;
+}
+.Infos{padding: ;}
+.Exp{ margin-left: 450px;
+border: 2px solid rgb(0, 26, 255);
+border-radius: 50%;}
+footer{ background-color: rgb(16, 16, 105);
+color: #ffffff;}
+.end{display: flex;
+gap: 150px;
+padding :20px}
+.titre{ font-weight: bold;
+font-size: 18px;}
+.end{font-size: 12px  ;}
+.p{display: flex;
+justify-content: space-between;
+gap: 20px;
+padding: 20px;
+}
+.projet-card{background-color: #ffff;
+padding: 20px;
+border-radius: 8px;
+box-shadow: 0 4px 10px rgb(0,0,0,0.1);}
+.about{display: flex;
+align-items: center;
+gap: 305px;
+}
+.Ordinateur{border-radius: 8px;}
+
+
+
+
